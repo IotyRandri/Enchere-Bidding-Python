@@ -1,0 +1,28 @@
+﻿{% extends "ConnectionBase/layout.html"%}
+
+<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title></title>
+</head>
+<body>
+
+    {% block content%}
+
+    <h2> Formulaire Desistement </h2>
+
+    <form action="/DesistementClient/" method="post">
+        {% csrf_token %}
+        <label for="nbhours"> Nombre Heures Desistement
+            <input type="number" id="number" name="nbhours" />
+        </label>
+        <input type="submit" value="Approuver" />
+    </form>
+
+
+    {% endblock %}
+
+</body>
+</html>

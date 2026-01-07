@@ -1,0 +1,180 @@
+﻿{% extends "ConnectionBase/layout.html" %}
+
+<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title> {{ Title }} </title>
+</head>
+<body>
+
+
+    {% block content %}
+
+
+        {% if listeProduit %}
+
+            <h2> {{ Title }}</h2>
+
+
+            {#{{listeProduit}}#}
+
+
+            <table border="1">
+                <thead>
+                    <th>Id</th>
+                    <th>Nom</th>
+                    <th>Prix</th>
+                </thead>
+
+
+                {% for l in listeProduit %}
+                <tr>
+                    <td>{{l.id}}</td>
+                    <td>{{l.Nom}}</td>
+                    <td>{{l.prix}}</td>
+                    <td><a href="/FormulaireEnchere/{{l.id}}"> Ajouter En Enchere </a></td>
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+
+        {% if listeEnchereEnCours %}
+
+            <h2> Enchere Effectuee Par Client </h2>
+
+             <table border="1">
+                <thead>
+                    <th>idPrixProduit</th>
+                    <th>idEnchere</th>
+                    <th>idClient</th>
+                    <th>Nom</th>
+                    <th>prixDebut</th>
+                    <th>prixPlafond</th>
+                    <th>datelimit</th>
+                    <th>prixClient</th>
+                </thead>
+
+                {% for l in listeEnchereEnCours%}
+                <tr>
+                    <td>{{l.idPrixProduit}}</td>
+                    <td>{{l.idEnchere}}</td>
+                    <td>{{l.idClient}}</td>
+                    <td>{{l.Nom}}</td>
+                    <td>{{l.prixDebut}}</td>
+                    <td>{{l.prixPlafond}}</td>
+                    <td>{{l.datelimit}}</td>
+                    <td>{{l.prixClient}}</td>
+                </tr>
+                {% endfor %}
+
+            </table>
+        {% endif %}
+
+
+        {% if listeDesistementtoApprove %}
+
+            <h2>Desistement a Approuver </h2>
+
+                <table border="1">
+                    <thead>
+                        <th>idDesistement</th>
+                        <th>idEnchere</th>
+                        <th>idClient</th>
+                        <th>Nom</th>
+                        <th>Login</th>
+                        <th>Nom Produit</th>
+                        <th>Prix Plafond Produit</th>
+                    </thead>
+
+                    {% for l in listeDesistementtoApprove %}
+                    <tr>
+                        <td>{{l.idDesistement}}</td>
+                        <td>{{l.idEnchere}}</td>
+                        <td>{{l.idClient}}</td>
+                        <td>{{l.NomClient}}</td>
+                        <td>{{l.login}}</td>
+                        <td>{{l.NomProduit}}</td>
+                        <td>{{l.prixPlafond}}</td>
+                        <td><a href="/FormulaireDesistementAdmin/{{l.idDesistement}}">Approuver</a></td>
+                    </tr>
+
+                    {% endfor %}
+
+                </table>
+
+        {% endif %}
+        
+
+        {{listeDesistementApproved}}
+
+        {% if listeDesistementApproved %}
+
+            <h2>Liste Desistement Approuve </h2>
+
+                <table border="1">
+                    <thead>
+                        <th>idDesistement</th>
+                        <th>idEnchere</th>
+                        <th>idClient</th>
+                        <th>Nom</th>
+                        <th>Login</th>
+                        <th>Date Limit Desistement</th>
+                    </thead>
+
+                    {% for l in listeDesistementApproved %}
+                    <tr>
+                        <td>{{l.idDesistement}}</td>
+                        <td>{{l.idEnchere}}</td>
+                        <td>{{l.idClient}}</td>
+                        <td>{{l.Nom}}</td>
+                        <td>{{l.login}}</td>
+                        <td>{{l.NbHoursDesistement}}</td>
+                    </tr>
+
+                    {% endfor %}
+
+                </table>
+        {% endif %}
+
+        {% if listeProduitVendu %}
+
+        <h2>Liste Produit Vendu </h2>
+
+                <table border="1">
+                    <thead>
+                        <th>Nom Client</th>
+                        <th>Prenom Client</th>
+                        <th>Nom Produit</th>
+                        <th>Prix</th>
+                    </thead>
+
+                    {% for l in listeProduitVendu %}
+                    <tr>
+                        <td>{{l.NomClient}}</td>
+                        <td>{{l.PrenomClient}}</td>
+                        <td>{{l.NomProduit}}</td>
+                        <td>{{l.prixClient}}</td>
+                    </tr>
+
+                    {% endfor %}
+
+                </table>
+        {% endif %}
+
+
+
+
+            {% else %}
+
+            <h2>No Data</h2>
+
+        {% endif %}
+
+    {% endblock %}
+
+</body>
+</html>

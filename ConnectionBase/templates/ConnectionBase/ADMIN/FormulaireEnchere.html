@@ -1,0 +1,52 @@
+﻿{% extends "ConnectionBase/layout.html"%}
+
+<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title>{{Title}}</title>
+</head>
+<body>
+
+
+    {% block content %}
+
+
+    <h2> {{Title}}</h2>
+
+    <h2> Id Enchere : {{idEnchere}} </h2>
+
+
+    <form action="/AjoutProduitEnchere/{{ idEnchere }}" method="post">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label for="datelimit"> Date Limite
+                <input id="datelimit" type="datetime-local" name="datelimit"/>
+            </label>
+        </div>
+
+
+        <div class="form-group">
+            <label for="prixdebut"> Prix De Depart
+                <input type="Number" id="prixdebut" name="prixDebut" />
+            </label>
+        </div>
+
+        <div class="form-group">
+            <label for="prixplafond"> Prix Plafond
+                <input type="Number"id ="prixplafond" name="prixPlafond" />
+            </label>
+        </div>
+
+        <div class="form-group">
+            <input type="submit" id="AjouterEnchere" value="Envoyer"/>
+        </div>
+
+    </form>
+
+    {% endblock %}
+
+</body>
+</html>

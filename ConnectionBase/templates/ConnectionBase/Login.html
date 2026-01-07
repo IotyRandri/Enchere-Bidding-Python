@@ -1,0 +1,75 @@
+﻿{% extends "ConnectionBase/layout.html" %}
+
+<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title>{{ Title }}</title>
+</head>
+<body>
+
+    {% block content  %}
+
+    <form action="checklogin/" method="post">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="email"> Email
+                <input type="text" name="email" class="form-control" id="email" />
+            </label>
+            <label for="motdepasse"> Mot De Passe
+                <input  type="password" name="motdepasse" class="form-control" id="motdepasse"/>
+            </label>
+            <input type="submit" value="Login" />
+        </div>
+    </form>
+
+    {{admin}}
+    {{client}}
+
+    {% if admin %}
+
+    <table border="1">
+        <thead>Email </thead>
+        <thead>Mot de Passe</thead>
+        {% for p in admin   %}
+
+        <tr>
+            <td>{{p.email}}</td>
+            <td>{{p.motdepasse}}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+ 
+    <table border="1">
+        <thead>Id</thead>
+        <thead>Nom </thead>
+        <thead>Prenom</thead>
+        <thead>Date Naissance</thead>
+        <thead>Email</thead>
+        <thead>Mot De Passe</thead>
+        {% for c in client %}
+
+        <tr>
+            <td>{{c.id}}</td>
+            <td>{{c.Nom}}</td>
+            <td>{{c.Prenom}}</td>
+            <td>{{c.email}}</td>
+            <td>{{c.motdepasse}}</td>
+        </tr>
+
+        {% endfor %}
+    </table>
+
+    {% else %}
+
+    <h2> No Data</h2>
+
+    {% endif  %}
+
+    {% endblock %}
+
+</body>
+</html>

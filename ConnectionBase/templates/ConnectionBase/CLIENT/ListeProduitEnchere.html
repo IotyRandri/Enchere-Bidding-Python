@@ -1,0 +1,90 @@
+﻿{% extends "ConnectionBase/layout.html"%}
+
+
+<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title></title>
+</head>
+<body>
+
+    {% block content%}
+
+    <h2>Liste Enchere </h2>
+
+    {#{{listeEnchere}}#}
+
+    {#{{listeEnchereEnCours}}#}
+
+    {% if listeEnchere %}
+
+    <table border="1">
+        <thead>
+            <th>idEnchere</th>
+            <th>idPrixProduit</th>
+            <th>Nom</th>
+            <th>datelimit</th>
+            <th>prixDebut</th>
+            <th>prixPlafond</th>
+        </thead>
+
+        {% for l in listeEnchere%}
+        <tr>
+            <td>{{l.idEnchere}}</td>
+            <td>{{l.idPrixProduit}}</td>
+            <td>{{l.Nom}}</td>
+            <td>{{l.datelimit}}</td>
+            <td>{{l.prixDebut}}</td>
+            <td>{{l.prixPlafond}}</td>
+            <td><a href="/FormulaireEnchereClient/{{l.idEnchere}}/{{l.idPrixProduit}}">Bid</a></td>
+            <td><a href="/DesistementClient/{{l.idEnchere}}">Desister</a></td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    <h2> Enchere Client Effectuee </h2>
+
+    {% if listeEnchereEnCours %}
+
+     <table border="1">
+        <thead>
+            <th>idPrixProduit</th>
+            <th>idEnchere</th>
+            <th>idClient</th>
+            <th>Nom</th>
+            <th>prixDebut</th>
+            <th>prixPlafond</th>
+            <th>datelimit</th>
+            <th>prixClient</th>
+        </thead>
+
+        {% for l in listeEnchereEnCours%}
+        <tr>
+            <td>{{l.idPrixProduit}}</td>
+            <td>{{l.idEnchere}}</td>
+            <td>{{l.idClient}}</td>
+            <td>{{l.Nom}}</td>
+            <td>{{l.prixDebut}}</td>
+            <td>{{l.prixPlafond}}</td>
+            <td>{{l.datelimit}}</td>
+            <td>{{l.prixClient}}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+
+        {% else %}
+
+        <h2>No Data </h2>
+
+        {% endif %}
+        {% endif %}
+
+
+    {% endblock %}
+</body>
+</html>

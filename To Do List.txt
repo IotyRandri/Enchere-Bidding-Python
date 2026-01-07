@@ -1,0 +1,14 @@
+-TABLE DESISTEMENT
+	-idClient
+	-NbHeure Desistement
+
+-Model Admin
+	-get Liste Produit
+	-add Desistement with Heure
+-Model Client
+	-get Liste Enchere
+	-bid Formulaire
+	-add Desistement
+-Model listeEnchere
+-Model Desistement
+
